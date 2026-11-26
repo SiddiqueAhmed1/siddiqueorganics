@@ -349,7 +349,7 @@ export default async function HomePage() {
         </div>
 
         {/* Desktop / tablet grid (unchanged design) */}
-        <div className="hidden md:grid grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="hidden md:grid grid-cols-3 lg:grid-cols-5 gap-4">
           {tiles.map((cat) => (
             <Link
               key={cat.slug}
