@@ -41,9 +41,9 @@ export default function CartButtons({
           <button
             type="button"
             onClick={open}
-            className="hidden md:flex shrink-0 h-10 px-4 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-sm font-bold items-center justify-center gap-1.5 transition-colors active:scale-95"
+            className="hidden cursor-pointer md:flex shrink-0 h-10 px-4 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-sm font-bold items-center justify-center gap-1.5 transition-colors active:scale-95"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-4 h-4 cursor-pointer" />
             Buy Now
           </button>
           <button
@@ -58,7 +58,7 @@ export default function CartButtons({
       ) : (
         <button
           onClick={open}
-          className="w-full h-10 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 mt-2 transition-colors active:scale-95"
+          className="w-full cursor-pointer h-10 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 mt-2 transition-colors active:scale-95"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
           Buy Now

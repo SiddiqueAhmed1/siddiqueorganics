@@ -173,7 +173,7 @@ export default function ProductModal({
           <button
             onClick={handleBuyNow}
             disabled={soldOut}
-            className="w-full h-11 disabled:opacity-40 disabled:pointer-events-none rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-sm font-bold transition-colors"
+            className="w-full cursor-pointer h-11 disabled:opacity-40 disabled:pointer-events-none rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-sm font-bold transition-colors"
           >
             Buy Now
           </button>

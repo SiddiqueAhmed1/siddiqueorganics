@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: "Siddique Organics",
-  phoneDisplay: "01774-112721",
+  phoneDisplay: "01980-395060",
   phoneHref: "tel:01774112721",
   // International format, digits only (used for wa.me links)
   whatsappNumber: "8801774112721",

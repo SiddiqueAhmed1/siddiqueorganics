@@ -43,8 +43,8 @@ type Row = {
 const blankRow = (): Row => ({
   size: "",
   price: "",
-  discount: "0",
-  stock: "0",
+  discount: "",
+  stock: "",
   sku: "",
 });
 
@@ -280,13 +280,16 @@ export default function ProductManager({
         <table className="w-full text-sm">
           <thead className="bg-[#0E3A24] text-white text-left">
             <tr>
-              {["Name", "Category", "Variants (size · price · discount · stock)", ""].map(
-                (h) => (
-                  <th key={h} className="px-4 py-2">
-                    {h}
-                  </th>
-                ),
-              )}
+              {[
+                "Name",
+                "Category",
+                "Variants (size · price · discount · stock)",
+                "",
+              ].map((h) => (
+                <th key={h} className="px-4 py-2">
+                  {h}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>

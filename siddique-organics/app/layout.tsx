@@ -84,7 +84,7 @@ export default function RootLayout({
                     className="hidden md:flex items-center gap-1.5 px-2.5 sm:px-4 h-9 sm:h-10 rounded-full bg-[#0E3A24] text-white text-[11px] sm:text-sm font-semibold whitespace-nowrap hover:bg-[#3B7A42] shadow-md transition-all duration-200"
                   >
                     <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                    <span>01774-112721</span>
+                    <span>01980-395060</span>
                   </a>
 
                   {/* Track Order CTA Mapping */}

@@ -49,7 +49,10 @@ export function addToCart(item: Omit<CartItem, "quantity">, quantity = 1) {
   );
 
   if (existing) {
-    existing.quantity = Math.min(MAX_QTY_PER_ITEM, existing.quantity + quantity);
+    existing.quantity = Math.min(
+      MAX_QTY_PER_ITEM,
+      existing.quantity + quantity,
+    );
     // Backfill the image for lines saved before images were tracked.
     if (!existing.image && item.image) existing.image = item.image;
   } else {

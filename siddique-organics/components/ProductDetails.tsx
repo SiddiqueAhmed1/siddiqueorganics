@@ -126,8 +126,8 @@ export default function ProductDetails({
 
   const stockLabel = soldOut
     ? "Out of Stock"
-    : stock <= 5
-      ? `Only ${stock} left`
+    : stock >= 1
+      ? `In Stock`
       : "In Stock";
 
   return (
@@ -314,7 +314,7 @@ export default function ProductDetails({
               type="button"
               onClick={handleBuyNow}
               disabled={soldOut}
-              className="flex h-12 flex-[1.3] items-center justify-center gap-2 rounded-2xl bg-[#0E3A24] text-sm font-bold text-white active:scale-95 transition-transform disabled:pointer-events-none disabled:opacity-40"
+              className="flex cursor-pointer h-12 flex-[1.3] items-center justify-center gap-2 rounded-2xl bg-[#0E3A24] text-sm font-bold text-white active:scale-95 transition-transform disabled:pointer-events-none disabled:opacity-40"
             >
               <ShoppingBag className="h-4 w-4" />
               Buy Now
@@ -417,16 +417,10 @@ export default function ProductDetails({
               className={`text-xs font-bold px-2.5 py-1 rounded-full ${
                 soldOut
                   ? "bg-red-50 text-red-600"
-                  : stock <= 5
-                    ? "bg-[#6C4E31]/10 text-[#6C4E31]"
-                    : "bg-[#3B7A42]/10 text-[#3B7A42]"
+                  : "bg-[#3B7A42]/10 text-[#3B7A42]"
               }`}
             >
-              {soldOut
-                ? "Out of Stock"
-                : stock <= 5
-                  ? `Only ${stock} left`
-                  : "In Stock"}
+              {soldOut ? "Out of Stock" : stock >= 1 ? `In Stock` : "In Stock"}
             </span>
           </div>
 
@@ -504,7 +498,7 @@ export default function ProductDetails({
                 type="button"
                 onClick={handleBuyNow}
                 disabled={soldOut}
-                className="h-12 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-sm font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                className="h-12 cursor-pointer rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-sm font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-40 disabled:pointer-events-none"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Buy Now
@@ -584,7 +578,7 @@ export default function ProductDetails({
               type="button"
               onClick={handleBuyNow}
               disabled={soldOut}
-              className="h-10 px-3 sm:px-5 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-xs sm:text-sm font-bold transition-colors disabled:opacity-40 disabled:pointer-events-none"
+              className="h-10 cursor-pointer px-3 sm:px-5 rounded-xl bg-[#0E3A24] text-white hover:bg-[#3B7A42] text-xs sm:text-sm font-bold transition-colors disabled:opacity-40 disabled:pointer-events-none"
             >
               Buy Now
             </button>

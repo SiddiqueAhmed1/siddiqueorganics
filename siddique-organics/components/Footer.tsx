@@ -61,8 +61,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm leading-relaxed max-w-xs text-white/70">
-              Delivering unadulterated, farm-fresh organic food straight across
-              Bangladesh. Live a healthy life with pure food.
+              Enjoy a healthy and fulfilling life by eating pure and good food.
             </p>
 
             <div className="flex items-center gap-3">
