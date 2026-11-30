@@ -26,11 +26,13 @@ const NAV = [
 
 export default function Sidebar({
   name,
+  image,
   role,
   open,
   setOpen,
 }: {
   name: string;
+  image: string | null;
   role: string;
   open: boolean;
   setOpen: (v: boolean) => void;
@@ -87,8 +89,13 @@ export default function Sidebar({
 
       <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-3 rounded-lg p-2">
-          <div className="grid h-9 w-9 place-items-center rounded-full bg-[#3B7A42] text-sm font-bold">
-            {name.charAt(0).toUpperCase()}
+          <div className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[#3B7A42] text-sm font-bold">
+            {image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={image} alt="" className="h-full w-full object-cover" />
+            ) : (
+              name.charAt(0).toUpperCase()
+            )}
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{name}</p>

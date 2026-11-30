@@ -41,7 +41,28 @@ function summarize(product: CardProduct, weight: string = "all") {
   const sizes = list.map((v) => v.size);
   const sizeLabel =
     sizes.length <= 2 ? sizes.join(" / ") : `${sizes.length} sizes`;
-  return { stock, priceLabel, sizeLabel, mrp };
+  // Biggest percentage off across the shown sizes, e.g. 10 or 15.
+  const discountPct = Math.max(
+    0,
+    ...list.map((v) =>
+      v.mrp && v.mrp > v.price ? Math.round(((v.mrp - v.price) / v.mrp) * 100) : 0,
+    ),
+  );
+  return { stock, priceLabel, sizeLabel, mrp, discountPct };
+}
+
+/** Green-gold badge pinned to the image's top-left corner. */
+function DiscountBadge({ pct, lowered = false }: { pct: number; lowered?: boolean }) {
+  if (pct <= 0) return null;
+  return (
+    <span
+      className={`absolute left-2.5 z-10 rounded-full bg-[#C0392B] px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm sm:text-xs ${
+        lowered ? "top-10 sm:top-11" : "top-2.5"
+      }`}
+    >
+      {pct}% OFF
+    </span>
+  );
 }
 
 /**
@@ -60,7 +81,10 @@ export function ProductCard({
   /** Small #N badge (mobile top-selling grid). */
   rank?: number;
 }) {
-  const { stock, priceLabel, sizeLabel, mrp } = summarize(product, weight);
+  const { stock, priceLabel, sizeLabel, mrp, discountPct } = summarize(
+    product,
+    weight,
+  );
   const soldOut = stock <= 0;
   const lowStock = !soldOut && stock <= 5;
 
@@ -89,8 +113,14 @@ export function ProductCard({
           </span>
         )}
 
+        <DiscountBadge pct={discountPct} />
+
         {soldOut && (
-          <span className="absolute top-2.5 left-2.5 bg-red-600 text-white font-extrabold text-[10px] sm:text-xs px-2.5 py-1 rounded-full shadow-sm">
+          <span
+            className={`absolute left-2.5 z-10 bg-red-600 text-white font-extrabold text-[10px] sm:text-xs px-2.5 py-1 rounded-full shadow-sm ${
+              discountPct > 0 ? "top-10 sm:top-11" : "top-2.5"
+            }`}
+          >
             Out of Stock
           </span>
         )}
@@ -145,7 +175,7 @@ export function ClassicProductCard({
   product: CardProduct;
   rank: number;
 }) {
-  const { stock, priceLabel, sizeLabel, mrp } = summarize(product);
+  const { priceLabel, sizeLabel, mrp, discountPct } = summarize(product);
   return (
     <div
       data-product-card
@@ -168,6 +198,7 @@ export function ClassicProductCard({
             No Image
           </span>
         )}
+        <DiscountBadge pct={discountPct} />
       </Link>
       <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between gap-2 sm:gap-4">
         <div className="space-y-1">

@@ -64,6 +64,8 @@ export default function ProductDetails({
 
   const price = selected?.price ?? 0;
   const mrp = selected?.mrp && selected.mrp > price ? selected.mrp : null;
+  // Percentage off the list price, shown on the photo's top-left corner.
+  const discountPct = mrp ? Math.round(((mrp - price) / mrp) * 100) : 0;
   const soldOut = stock <= 0;
   const maxQty = Math.max(1, Math.min(MAX_QTY_PER_ITEM, stock));
   const cartImage = images[0] ?? "/placeholder.png";
@@ -147,6 +149,12 @@ export default function ProductDetails({
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
+
+          {discountPct > 0 && (
+            <span className="absolute left-4 top-16 z-10 rounded-full bg-[#C0392B] px-2.5 py-1 text-xs font-extrabold text-white shadow-sm">
+              {discountPct}% OFF
+            </span>
+          )}
 
           {images.length > 0 ? (
             <Image
@@ -354,6 +362,11 @@ export default function ProductDetails({
           )}
 
           <div className="relative flex-1 aspect-square rounded-xl overflow-hidden bg-[#F9F8F3]">
+            {discountPct > 0 && (
+              <span className="absolute left-3 top-3 z-10 rounded-full bg-[#C0392B] px-3 py-1 text-sm font-extrabold text-white shadow-sm">
+                {discountPct}% OFF
+              </span>
+            )}
             {images.length > 0 ? (
               <Image
                 ref={mainImageRef}

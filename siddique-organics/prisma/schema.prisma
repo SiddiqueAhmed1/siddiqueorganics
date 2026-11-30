@@ -32,12 +32,14 @@ model Product {
   description String
   images      String[]
   createdAt   DateTime         @default(now())
+  isTopSelling Boolean        @default(false)
   categoryId  String
   orders      OrderItem[]
   category    Category         @relation(fields: [categoryId], references: [id])
   variants    ProductVariant[]
 
   @@index([categoryId])
+  @@index([isTopSelling])
 }
 
 model ProductVariant {
@@ -96,4 +98,12 @@ enum OrderStatus {
   SHIPPED
   DELIVERED
   CANCELLED
+}
+
+/// Editable profile details for an admin login (keyed by the email from .env).
+model AdminProfile {
+  email     String   @id
+  name      String?
+  image     String?
+  updatedAt DateTime @updatedAt
 }

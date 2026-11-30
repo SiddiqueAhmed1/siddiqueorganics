@@ -159,6 +159,7 @@ const MOCKS = {
 
 interface ProductData extends CardProduct {
   categoryId: string;
+  isTopSelling: boolean;
 }
 
 async function fetchStoreProducts(): Promise<ProductData[]> {
@@ -171,6 +172,7 @@ async function fetchStoreProducts(): Promise<ProductData[]> {
         slug: true,
         categoryId: true,
         images: true,
+        isTopSelling: true,
         variants: {
           orderBy: { price: "asc" },
           select: {
@@ -268,8 +270,8 @@ export default async function HomePage() {
         }))
       : CATEGORY_TILES;
 
-  const topSelling = products.slice(0, 4);
-  const topList = products.length === 0 ? MOCKS.top : topSelling;
+  // Top Selling = only products the admin ticked in the dashboard (no fallback).
+  const topList = products.filter((p) => p.isTopSelling).slice(0, 4);
   const sections =
     products.length === 0
       ? [
@@ -383,22 +385,25 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TOP SELLING — desktop keeps the ORIGINAL card, mobile uses new grid */}
-      <section className="space-y-4">
-        <SectionHeading title="Top Selling Products" />
+      {/* TOP SELLING — desktop keeps the ORIGINAL card, mobile uses new grid.
+          Hidden entirely when no product is ticked as "Top selling". */}
+      {topList.length > 0 && (
+        <section className="space-y-4">
+          <SectionHeading title="Top Selling Products" />
 
-        <div className="md:hidden grid grid-cols-2 gap-3">
-          {topList.map((p, i) => (
-            <ProductCard key={p.id} product={p} rank={i + 1} />
-          ))}
-        </div>
+          <div className="md:hidden grid grid-cols-2 gap-3">
+            {topList.map((p, i) => (
+              <ProductCard key={p.id} product={p} rank={i + 1} />
+            ))}
+          </div>
 
-        <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {topList.map((p, i) => (
-            <ClassicProductCard key={p.id} product={p} rank={i + 1} />
-          ))}
-        </div>
-      </section>
+          <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {topList.map((p, i) => (
+              <ClassicProductCard key={p.id} product={p} rank={i + 1} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {sections.map((sec) => (
         <ProductSection

@@ -50,6 +50,11 @@ function buildSku(slug: string, size: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** Checkbox: browsers send "on" when ticked and nothing when unticked. */
+function flag(formData: FormData, key: string): boolean {
+  return formData.get(key) === "on";
+}
+
 function str(formData: FormData, key: string): string {
   const v = formData.get(key);
   return typeof v === "string" ? v.trim() : "";
@@ -326,7 +331,14 @@ export async function createProduct(
 
     const product = await prisma.$transaction(async (tx) => {
       const created = await tx.product.create({
-        data: { name, slug, description, categoryId, images },
+        data: {
+          name,
+          slug,
+          description,
+          categoryId,
+          images,
+          isTopSelling: flag(formData, "isTopSelling"),
+        },
         select: { id: true },
       });
 
@@ -388,6 +400,7 @@ export async function updateProduct(
           ...(description ? { description } : {}),
           ...(categoryId ? { categoryId } : {}),
           images,
+          isTopSelling: flag(formData, "isTopSelling"),
         },
         select: { slug: true },
       });

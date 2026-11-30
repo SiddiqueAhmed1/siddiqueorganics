@@ -1,13 +1,16 @@
 import { getSession } from "@/lib/session";
+import { getAdminProfile } from "@/lib/profile";
 import LogoutButton from "@/components/admin/LogoutButton";
+import ProfileForm from "@/components/admin/ProfileForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
   const s = await getSession();
+  const saved = s ? await getAdminProfile(s.email) : null;
+  const name = saved?.name || s?.name || "User";
   const card = "rounded-xl bg-white border border-[#0E3A24]/10 shadow-sm";
   const rows = [
-    ["Name", s?.name ?? "—"],
     ["Email", s?.email ?? "—"],
     ["Role", s?.role === "SUPER_ADMIN" ? "Super Admin" : "Employee"],
   ];
@@ -20,15 +23,11 @@ export default async function ProfilePage() {
       </div>
 
       <section className={`${card} p-6 max-w-xl`}>
-        <div className="flex items-center gap-4">
-          <div className="grid h-14 w-14 place-items-center rounded-full bg-[#3B7A42] text-xl font-bold text-white">
-            {(s?.name ?? "U").charAt(0).toUpperCase()}
-          </div>
-          <div>
-            <p className="text-lg font-semibold">{s?.name ?? "User"}</p>
-            <p className="text-sm text-[#0E3A24]/60">{s?.email}</p>
-          </div>
-        </div>
+        <ProfileForm
+          key={`${name}-${saved?.image ?? ""}`}
+          initialName={name}
+          initialImage={saved?.image ?? null}
+        />
 
         <dl className="mt-6 divide-y divide-[#0E3A24]/10 text-sm">
           {rows.map(([k, v]) => (

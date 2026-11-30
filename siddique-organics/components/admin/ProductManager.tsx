@@ -23,9 +23,25 @@ type P = {
   slug: string;
   description: string;
   images: string[];
+  isTopSelling: boolean;
   category: Category;
   variants: Variant[];
 };
+
+/** Tick to show this product in the homepage "Top Selling Products" section. */
+function TopSellingCheckbox({ defaultChecked }: { defaultChecked?: boolean }) {
+  return (
+    <label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#0E3A24]/20 px-3 text-sm">
+      <input
+        type="checkbox"
+        name="isTopSelling"
+        defaultChecked={defaultChecked}
+        className="h-4 w-4 cursor-pointer accent-[#3B7A42]"
+      />
+      Top selling (homepage)
+    </label>
+  );
+}
 
 const inp =
   "h-10 w-full rounded-lg border border-[#0E3A24]/20 px-3 text-sm focus:outline-none focus:border-[#3B7A42]";
@@ -206,6 +222,7 @@ export default function ProductManager({
           className={inp}
         />
         <CategorySelect categories={categories} />
+        <TopSellingCheckbox />
         <VariantEditor />
         <ImageUploader onBusyChange={setUploading} />
         <textarea
@@ -251,7 +268,7 @@ export default function ProductManager({
             categories={categories}
             defaultValue={edit.category.id}
           />
-          <div />
+          <TopSellingCheckbox defaultChecked={edit.isTopSelling} />
           <VariantEditor initial={edit.variants} />
           <ImageUploader initial={edit.images} onBusyChange={setUploading} />
           <textarea
@@ -295,7 +312,14 @@ export default function ProductManager({
           <tbody>
             {products.map((p) => (
               <tr key={p.id} className="border-t border-[#0E3A24]/10 align-top">
-                <td className="px-4 py-2 font-medium">{p.name}</td>
+                <td className="px-4 py-2 font-medium">
+                  {p.name}
+                  {p.isTopSelling && (
+                    <span className="ml-2 rounded-full bg-[#6C4E31]/15 px-2 py-0.5 text-[10px] font-bold uppercase text-[#6C4E31]">
+                      Top
+                    </span>
+                  )}
+                </td>
                 <td className="px-4 py-2">{p.category.name}</td>
                 <td className="px-4 py-2">
                   <ul className="space-y-0.5">

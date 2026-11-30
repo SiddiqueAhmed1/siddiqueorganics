@@ -11,6 +11,7 @@ export default async function ProductsPage() {
         slug: true,
         description: true,
         images: true,
+        isTopSelling: true,
         category: { select: { id: true, name: true } },
         variants: {
           orderBy: { price: "asc" },

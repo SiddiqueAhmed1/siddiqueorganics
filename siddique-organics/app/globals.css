@@ -51,3 +51,24 @@ body:has(#sticky-buy-bar) footer {
     display: none;
   }
 }
+
+/* Pointer cursor on every clickable control. Tailwind v4's preflight resets
+   buttons to `cursor: default`; this unlayered rule overrides that reset. */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="file"],
+input[type="checkbox"],
+input[type="radio"],
+select,
+summary,
+label[for] {
+  cursor: pointer;
+}
+button:disabled,
+input:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}

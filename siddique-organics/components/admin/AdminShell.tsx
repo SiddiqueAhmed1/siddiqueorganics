@@ -6,10 +6,12 @@ import Image from "next/image";
 
 export default function AdminShell({
   name,
+  image,
   role,
   children,
 }: {
   name: string;
+  image: string | null;
   role: string;
   children: React.ReactNode;
 }) {
@@ -28,7 +30,13 @@ export default function AdminShell({
 
   return (
     <div className="min-h-screen bg-[#FBF9F5] text-[#0E3A24]">
-      <Sidebar name={name} role={role} open={open} setOpen={setOpen} />
+      <Sidebar
+        name={name}
+        image={image}
+        role={role}
+        open={open}
+        setOpen={setOpen}
+      />
       <div
         className={`transition-[padding] duration-200 ${open ? "lg:pl-64" : ""}`}
       >
